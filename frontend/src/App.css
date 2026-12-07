@@ -1,0 +1,217 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* removes the vertical lines coming from the default Vite template */
+#root {
+  border: none;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #ffffff;
+  color: #333;
+}
+
+.calculator {
+  width: 100%;
+  max-width: 500px;
+  margin: 30px auto;
+  padding: 20px;
+}
+
+.calculator h2 {
+  font-size: 24px;
+  margin-bottom: 35px;
+  font-weight: 600;
+}
+
+.input-section {
+  margin-bottom: 60px;
+}
+
+.input-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 28px;
+}
+
+.input-header label {
+  font-size: 18px;
+  color: #777;
+}
+
+.value-box {
+  background: #e9f9f2;
+  color: #00b58a;
+  padding: 8px 12px;
+  border-radius: 3px;
+  font-size: 20px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 135px;
+  justify-content: flex-end;
+}
+
+.number-input {
+  width: 100%;
+  padding: 8px 12px;
+  font-family: Arial, sans-serif;
+  font-size: 20px;
+  font-weight: 600;
+  color: #00b58a;
+  background: #e9f9f2;
+  border: none;
+  border-radius: 3px;
+  outline: none;
+  text-align: right;
+}
+
+/* Slider */
+
+input[type="range"] {
+  width: 100%;
+  height: 5px;
+  appearance: none;
+  background: linear-gradient(to right,
+      #00b58a var(--progress),
+      #e5e5e5 var(--progress));
+  outline: none;
+  cursor: pointer;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  appearance: none;
+  width: 36px;
+  height: 36px;
+  background: #f5f5f5;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: 36px;
+  height: 36px;
+  background: #f5f5f5;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.results {
+  margin-top: 85px;
+}
+
+.result-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 28px;
+  font-size: 18px;
+  gap: 15px;
+}
+
+.result-row span:first-child {
+  color: #777;
+}
+
+.result-row span:last-child {
+  color: #222;
+  font-weight: 500;
+  text-align: right;
+}
+
+
+.chart-container {
+  width: 100%;
+  margin-top: 50px;
+  font-family: Arial, sans-serif;
+}
+
+.legend {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 40px;
+  font-size: 14px;
+  color: #777;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.legend-color {
+  width: 25px;
+  height: 11px;
+  border-radius: 10px;
+}
+
+.principal {
+  background: #00b58a;
+}
+
+.interest {
+  background: #5368ff;
+}
+
+.donut-chart {
+  width: 275px;
+  height: 275px;
+  border-radius: 50%;
+  margin: auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.donut-hole {
+  width: 175px;
+  height: 175px;
+  background: white;
+  border-radius: 50%;
+}
+
+@media (max-width: 480px) {
+  .calculator {
+    padding: 20px;
+  }
+
+  .result-row {
+    font-size: 17px;
+  }
+
+  .input-header label {
+    font-size: 17px;
+  }
+}
+
+@media (min-width: 801px) {
+  .calculator {
+    max-width: 1000px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 80px;
+  }
+
+  .chart-container {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    margin-top: 0;
+    align-self: end;
+  }
+
+  .results {
+    grid-column: 2;
+    grid-row: 3 / span 2;
+    margin-top: 30px;
+    align-self: start;
+  }
+}
